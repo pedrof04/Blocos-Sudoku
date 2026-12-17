@@ -3,7 +3,7 @@ import { Game, N } from "./game";
 import { Piece } from "./pieces";
 
 const canvas = document.getElementById("game") as HTMLCanvasElement;
-const ctx = canvas.getContext("2d")!;
+const ctx = canvas.getContext("2d", { alpha: false })!;
 const game = new Game();
 
 let W = 0,
@@ -30,9 +30,14 @@ function resize() {
   const dpr = window.devicePixelRatio || 1;
   W = window.innerWidth;
   H = window.innerHeight;
-  canvas.width = W * dpr;
-  canvas.height = H * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const pw = Math.round(W * dpr);
+  const ph = Math.round(H * dpr);
+  // Só mexer no tamanho se mudou: atribuir canvas.width limpa o canvas.
+  if (canvas.width !== pw || canvas.height !== ph) {
+    canvas.width = pw;
+    canvas.height = ph;
+  }
+  ctx.setTransform(pw / W, 0, 0, ph / H, 0, 0);
   const size = Math.min(W - 24, H * 0.56);
   cell = size / N;
   bx = (W - size) / 2;
@@ -41,8 +46,13 @@ function resize() {
   slotW = W / 3;
   trayCell = Math.min(cell * 0.7, slotW / 5.6);
 }
-window.addEventListener("resize", resize);
+window.addEventListener("resize", () => {
+  resize();
+  // Redesenhar já, senão o canvas fica vazio até ao próximo frame (pisca).
+  if (started) render();
+});
 resize();
+let started = false;
 
 function vibrate(ms: number) {
   if ("vibrate" in navigator) navigator.vibrate(ms);
@@ -76,8 +86,7 @@ function target(): { r: number; c: number } | null {
   return { c: Math.round((px - bx) / cell), r: Math.round((py - by) / cell) };
 }
 
-function draw() {
-  ctx.clearRect(0, 0, W, H);
+function render() {
   ctx.fillStyle = "#14172b";
   ctx.fillRect(0, 0, W, H);
 
@@ -222,7 +231,11 @@ function draw() {
     ctx.font = `500 ${Math.min(18, W * 0.045)}px system-ui, sans-serif`;
     ctx.fillText("Toca para jogar outra vez", W / 2, H / 2 + 90);
   }
-  requestAnimationFrame(draw);
+}
+
+function loop() {
+  render();
+  requestAnimationFrame(loop);
 }
 
 canvas.addEventListener("pointerdown", (e) => {
@@ -273,4 +286,7 @@ document.addEventListener("visibilitychange", () => {
 });
 window.addEventListener("pagehide", () => game.persist());
 
-game.restore().finally(() => requestAnimationFrame(draw));
+game.restore().finally(() => {
+  started = true;
+  requestAnimationFrame(loop);
+});
