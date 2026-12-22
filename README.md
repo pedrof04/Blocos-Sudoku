@@ -77,16 +77,16 @@ A pasta `/dist` fica pronta para deploy em qualquer hosting estático (Vercel, N
 
 ## Gerar a app Android
 
-Precisas do [Android Studio](https://developer.android.com/studio) instalado.
+O APK é compilado no GitHub Actions, sem precisar do Android Studio:
 
-```bash
-npx cap add android   # só a primeira vez
-npm run android       # build + sync + abre o Android Studio
-```
+1. Em **Actions > Android APK**, carrega em **Run workflow**.
+2. Quando terminar, descarrega o `.apk` em **Releases** e instala-o no telemóvel.
 
-No Android Studio: **Build > Build APK(s)**, ou liga o telemóvel por USB e carrega em **Run**.
+O workflow precisa de dois secrets no repositório: `KEYSTORE_BASE64` (keystore em base64, com o alias `blocos`) e `KEYSTORE_PASSWORD`. Usa sempre a mesma chave, senão o Android recusa a atualização.
 
-> Antes de gerar a app, muda o `appId` em `capacitor.config.ts` (por exemplo `io.github.teu-username.blocossudoku`).
+Para compilar localmente com o [Android Studio](https://developer.android.com/studio): `npm run android`.
+
+> Se fizeres um fork, muda o `appId` em `capacitor.config.ts` e em `android/`.
 
 ## Estrutura do projeto
 
@@ -94,6 +94,8 @@ No Android Studio: **Build > Build APK(s)**, ou liga o telemóvel por USB e carr
 ├── index.html
 ├── capacitor.config.ts     # configuração da app Android
 ├── vite.config.ts
+├── android/                # projeto Android (Capacitor)
+├── .github/workflows/      # build do APK
 ├── public/
 │   └── favicon.svg         # ícone da app
 └── src/
