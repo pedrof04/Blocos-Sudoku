@@ -21,7 +21,7 @@
 
 ## About
 
-Blocos Sudoku is a puzzle game where you drag pieces onto a 9x9 grid and clear completed rows, columns and 3x3 squares, just like in Sudoku. It was made as an **ad-free**, open source alternative to similar games, and runs in the browser or as an Android app. The in-game text is in Portuguese.
+Blocos Sudoku is a puzzle game where you drag pieces onto a 9x9 grid and clear completed rows, columns and 3x3 squares, just like in Sudoku. It was made as an **ad-free**, open source alternative to similar games, and runs in the browser or as an Android app.
 
 ## Install on Android
 
@@ -38,6 +38,7 @@ Requires Android 6.0 or later. New versions install over the previous one and ke
 - 🔥 Bonus points for combos and for clearing several units at once
 - 🏆 High score saved locally (`localStorage`)
 - 📳 Vibration when picking up, placing and clearing
+- 🌍 Portuguese or English, based on the device language
 - 📴 Works offline
 - 🚫 Zero ads, zero tracking
 
@@ -136,6 +137,7 @@ npm run android       # build + sync + open Android Studio
 └── src/
     ├── pieces.ts           # piece shapes and random generation
     ├── game.ts             # logic: placing, clearing, scoring, game over
+    ├── i18n.ts             # Portuguese and English text
     ├── main.ts             # canvas rendering and drag and drop
     └── style.css
 ```

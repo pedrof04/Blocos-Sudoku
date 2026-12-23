@@ -1,6 +1,9 @@
 import "./style.css";
 import { Game, N } from "./game";
+import { lang, text } from "./i18n";
 import { Piece } from "./pieces";
+
+document.documentElement.lang = lang;
 
 const canvas = document.getElementById("game") as HTMLCanvasElement;
 const ctx = canvas.getContext("2d", { alpha: false })!;
@@ -97,9 +100,9 @@ function render() {
   ctx.fillText(String(game.score), bx, by - 28);
   ctx.font = `500 ${Math.min(16, W * 0.04)}px system-ui, sans-serif`;
   ctx.fillStyle = "#8b92b8";
-  ctx.fillText("PONTOS", bx, by - 62);
+  ctx.fillText(text.score, bx, by - 62);
   ctx.textAlign = "right";
-  ctx.fillText("RECORDE", bx + cell * N, by - 62);
+  ctx.fillText(text.best, bx + cell * N, by - 62);
   ctx.fillStyle = "#feca57";
   ctx.font = `700 ${Math.min(26, W * 0.06)}px system-ui, sans-serif`;
   ctx.fillText(String(game.best), bx + cell * N, by - 28);
@@ -222,14 +225,14 @@ function render() {
     ctx.textAlign = "center";
     ctx.fillStyle = "#fff";
     ctx.font = `800 ${Math.min(44, W * 0.1)}px system-ui, sans-serif`;
-    ctx.fillText("Fim de jogo", W / 2, H / 2 - 40);
+    ctx.fillText(text.gameOver, W / 2, H / 2 - 40);
     ctx.font = `500 ${Math.min(24, W * 0.06)}px system-ui, sans-serif`;
-    ctx.fillText(`Pontos: ${game.score}`, W / 2, H / 2 + 5);
+    ctx.fillText(`${text.finalScore}: ${game.score}`, W / 2, H / 2 + 5);
     ctx.fillStyle = "#feca57";
-    ctx.fillText(`Recorde: ${game.best}`, W / 2, H / 2 + 40);
+    ctx.fillText(`${text.finalBest}: ${game.best}`, W / 2, H / 2 + 40);
     ctx.fillStyle = "#8b92b8";
     ctx.font = `500 ${Math.min(18, W * 0.045)}px system-ui, sans-serif`;
-    ctx.fillText("Toca para jogar outra vez", W / 2, H / 2 + 90);
+    ctx.fillText(text.playAgain, W / 2, H / 2 + 90);
   }
 }
 
