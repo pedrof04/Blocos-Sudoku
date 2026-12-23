@@ -9,7 +9,8 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Vite](https://img.shields.io/badge/Vite-7-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev)
 [![Capacitor](https://img.shields.io/badge/Capacitor-7-119EFF?style=flat-square&logo=capacitor&logoColor=white)](https://capacitorjs.com)
-[![Android](https://img.shields.io/badge/Android-APK-3DDC84?style=flat-square&logo=android&logoColor=white)](https://developer.android.com)
+[![Android APK](https://img.shields.io/github/actions/workflow/status/pedrof04/Blocos-Sudoku/android.yml?style=flat-square&logo=githubactions&logoColor=white&label=APK)](https://github.com/pedrof04/Blocos-Sudoku/actions/workflows/android.yml)
+[![Release](https://img.shields.io/github/v/release/pedrof04/Blocos-Sudoku?style=flat-square&logo=android&logoColor=white&label=Android&color=3DDC84)](https://github.com/pedrof04/Blocos-Sudoku/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 
 </div>
@@ -21,6 +22,13 @@
 ## Sobre
 
 Blocos Sudoku é um jogo de puzzle onde arrastas peças para uma grelha 9x9 e limpas linhas, colunas e quadrados 3x3 completos, como no Sudoku. Foi feito como alternativa **sem anúncios** aos jogos do género, com código aberto e pronto para correr no browser ou como app Android.
+
+## Instalar no Android
+
+1. No telemóvel, abre a [última release](https://github.com/pedrof04/Blocos-Sudoku/releases/latest) e descarrega o ficheiro `.apk`.
+2. Abre-o e, se o Android pedir, permite instalar apps desta fonte.
+
+Requer Android 6.0 ou superior. As versões novas instalam-se por cima da anterior e mantêm o recorde.
 
 ## Funcionalidades
 
@@ -42,21 +50,23 @@ Blocos Sudoku é um jogo de puzzle onde arrastas peças para uma grelha 9x9 e li
 
 ## Stack
 
-| Camada     | Tecnologia                          |
-| ---------- | ----------------------------------- |
-| Linguagem  | TypeScript 5                        |
-| Build      | Vite 7                              |
-| Gráficos   | HTML5 Canvas (sem framework de UI)  |
-| Mobile     | Capacitor 7 (Android)               |
-| Guardar    | localStorage                        |
-| Deploy web | Vercel                              |
+| Camada      | Tecnologia                               |
+| ----------- | ---------------------------------------- |
+| Linguagem   | TypeScript 5                             |
+| Build       | Vite 7                                   |
+| Gráficos    | HTML5 Canvas (sem framework de UI)       |
+| Mobile      | Capacitor 7 (Android)                    |
+| Build APK   | GitHub Actions + Gradle (Java 21)        |
+| APK         | GitHub Releases (assinado)               |
+| Guardar     | localStorage                             |
+| Deploy web  | Vercel                                   |
 
 ## Correr localmente
 
 ```bash
 # 1. Clonar o repositório
 git clone https://github.com/pedrof04/Blocos-Sudoku.git
-cd blocos-sudoku
+cd Blocos-Sudoku
 
 # 2. Instalar dependências
 npm install
@@ -77,16 +87,41 @@ A pasta `/dist` fica pronta para deploy em qualquer hosting estático (Vercel, N
 
 ## Gerar a app Android
 
-O APK é compilado no GitHub Actions, sem precisar do Android Studio:
+O APK é compilado no GitHub Actions ([`android.yml`](.github/workflows/android.yml)), sem precisar do Android Studio:
 
-1. Em **Actions > Android APK**, carrega em **Run workflow**.
-2. Quando terminar, descarrega o `.apk` em **Releases** e instala-o no telemóvel.
+| Quando                              | O que acontece                                     |
+| ----------------------------------- | -------------------------------------------------- |
+| Push na `main`                      | Só confirma que a app compila                      |
+| **Actions > Android APK > Run workflow** | Compila, assina e publica o APK em Releases   |
 
-O workflow precisa de dois secrets no repositório: `KEYSTORE_BASE64` (keystore em base64, com o alias `blocos`) e `KEYSTORE_PASSWORD`. Usa sempre a mesma chave, senão o Android recusa a atualização.
+O número da versão (`1.0.N`) aumenta sozinho a cada build.
 
-Para compilar localmente com o [Android Studio](https://developer.android.com/studio): `npm run android`.
+Também dá para lançar uma versão pelo terminal, com o [GitHub CLI](https://cli.github.com):
 
-> Se fizeres um fork, muda o `appId` em `capacitor.config.ts` e em `android/`.
+```bash
+gh workflow run android.yml
+```
+
+### Assinatura
+
+Para publicar, o workflow precisa de dois secrets no repositório:
+
+| Secret              | Conteúdo                                     |
+| ------------------- | -------------------------------------------- |
+| `KEYSTORE_BASE64`   | Keystore em base64, com o alias `blocos`     |
+| `KEYSTORE_PASSWORD` | Password da keystore                         |
+
+Usa sempre a mesma chave, senão o Android recusa a atualização. Nunca a guardes no repositório.
+
+### Compilar localmente
+
+Com o [Android Studio](https://developer.android.com/studio) instalado:
+
+```bash
+npm run android       # build + sync + abre o Android Studio
+```
+
+> Se fizeres um fork, muda o `appId` em `capacitor.config.ts` e em `android/`, e usa a tua própria chave.
 
 ## Estrutura do projeto
 
