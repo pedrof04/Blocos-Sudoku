@@ -4,7 +4,7 @@
 
 # Blocos Sudoku
 
-**Puzzle de blocos com regras de Sudoku. Sem anúncios.**
+**A block puzzle with Sudoku rules. No ads.**
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Vite](https://img.shields.io/badge/Vite-7-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev)
@@ -17,135 +17,135 @@
 
 ---
 
-![screenshot placeholder](public/preview.png)
+![Blocos Sudoku screenshot](public/preview.png)
 
-## Sobre
+## About
 
-Blocos Sudoku é um jogo de puzzle onde arrastas peças para uma grelha 9x9 e limpas linhas, colunas e quadrados 3x3 completos, como no Sudoku. Foi feito como alternativa **sem anúncios** aos jogos do género, com código aberto e pronto para correr no browser ou como app Android.
+Blocos Sudoku is a puzzle game where you drag pieces onto a 9x9 grid and clear completed rows, columns and 3x3 squares, just like in Sudoku. It was made as an **ad-free**, open source alternative to similar games, and runs in the browser or as an Android app. The in-game text is in Portuguese.
 
-## Instalar no Android
+## Install on Android
 
-1. No telemóvel, abre a [última release](https://github.com/pedrof04/Blocos-Sudoku/releases/latest) e descarrega o ficheiro `.apk`.
-2. Abre-o e, se o Android pedir, permite instalar apps desta fonte.
+1. On your phone, open the [latest release](https://github.com/pedrof04/Blocos-Sudoku/releases/latest) and download the `.apk` file.
+2. Open it and, if Android asks, allow installing apps from this source.
 
-Requer Android 6.0 ou superior. As versões novas instalam-se por cima da anterior e mantêm o recorde.
+Requires Android 6.0 or later. New versions install over the previous one and keep your high score.
 
-## Funcionalidades
+## Features
 
-- 🧩 Grelha 9x9 com 3 peças de cada vez (34 formas diferentes)
-- 👆 Drag and drop por toque, com pré-visualização de onde a peça vai cair
-- 💥 Limpeza de linhas, colunas e quadrados 3x3, com flash visual
-- 🔥 Pontuação com bónus por combos e por limpar várias unidades de uma vez
-- 🏆 Recorde guardado localmente (`localStorage`)
-- 📳 Vibração ao pegar, colocar e limpar
-- 📴 Funciona offline
-- 🚫 Zero anúncios, zero tracking
+- 🧩 9x9 grid with 3 pieces at a time (34 different shapes)
+- 👆 Touch drag and drop, with a preview of where the piece will land
+- 💥 Clears rows, columns and 3x3 squares, with a visual flash
+- 🔥 Bonus points for combos and for clearing several units at once
+- 🏆 High score saved locally (`localStorage`)
+- 📳 Vibration when picking up, placing and clearing
+- 📴 Works offline
+- 🚫 Zero ads, zero tracking
 
-## Como se joga
+## How to play
 
-1. Arrasta uma das 3 peças para a grelha. As peças não rodam.
-2. Completa uma linha, coluna ou quadrado 3x3 para o limpar.
-3. Limpar vários de uma vez ou em jogadas seguidas dá mais pontos.
-4. O jogo acaba quando nenhuma das peças restantes cabe no tabuleiro.
+1. Drag one of the 3 pieces onto the grid. Pieces can't be rotated.
+2. Complete a row, column or 3x3 square to clear it.
+3. Clearing several at once or on consecutive moves earns more points.
+4. The game ends when none of the remaining pieces fit on the board.
 
-## Stack
+## Tech stack
 
-| Camada      | Tecnologia                               |
-| ----------- | ---------------------------------------- |
-| Linguagem   | TypeScript 5                             |
-| Build       | Vite 7                                   |
-| Gráficos    | HTML5 Canvas (sem framework de UI)       |
-| Mobile      | Capacitor 7 (Android)                    |
-| Build APK   | GitHub Actions + Gradle (Java 21)        |
-| APK         | GitHub Releases (assinado)               |
-| Guardar     | localStorage                             |
-| Deploy web  | Vercel                                   |
+| Layer            | Technology                        |
+| ---------------- | --------------------------------- |
+| Language         | TypeScript 5                      |
+| Build            | Vite 7                            |
+| Graphics         | HTML5 Canvas (no UI framework)    |
+| Mobile           | Capacitor 7 (Android)             |
+| APK build        | GitHub Actions + Gradle (Java 21) |
+| APK distribution | GitHub Releases (signed)          |
+| Storage          | localStorage                      |
+| Web deployment   | Vercel                            |
 
-## Correr localmente
+## Run locally
 
 ```bash
-# 1. Clonar o repositório
+# 1. Clone the repository
 git clone https://github.com/pedrof04/Blocos-Sudoku.git
 cd Blocos-Sudoku
 
-# 2. Instalar dependências
+# 2. Install dependencies
 npm install
 
-# 3. Arrancar o servidor de desenvolvimento
+# 3. Start the development server
 npm run dev
 ```
 
-Abre [http://localhost:5173](http://localhost:5173) no browser. Para testar o toque, usa o modo telemóvel das DevTools (F12).
+Open [http://localhost:5173](http://localhost:5173) in your browser. To test touch input, use the device mode in DevTools (F12).
 
-## Build para produção
+## Production build
 
 ```bash
 npm run build
 ```
 
-A pasta `/dist` fica pronta para deploy em qualquer hosting estático (Vercel, Netlify, GitHub Pages).
+The `/dist` folder is then ready to deploy to any static host (Vercel, Netlify, GitHub Pages).
 
-## Gerar a app Android
+## Build the Android app
 
-O APK é compilado no GitHub Actions ([`android.yml`](.github/workflows/android.yml)), sem precisar do Android Studio:
+The APK is built with GitHub Actions ([`android.yml`](.github/workflows/android.yml)), so Android Studio isn't needed:
 
-| Quando                              | O que acontece                                     |
-| ----------------------------------- | -------------------------------------------------- |
-| Push na `main`                      | Só confirma que a app compila                      |
-| **Actions > Android APK > Run workflow** | Compila, assina e publica o APK em Releases   |
+| Trigger                                  | Result                                          |
+| ---------------------------------------- | ----------------------------------------------- |
+| Push to `main`                           | Only checks that the app compiles               |
+| **Actions > Android APK > Run workflow** | Builds, signs and publishes the APK to Releases |
 
-O número da versão (`1.0.N`) aumenta sozinho a cada build.
+The version number (`1.0.N`) increases automatically with each build.
 
-Também dá para lançar uma versão pelo terminal, com o [GitHub CLI](https://cli.github.com):
+You can also release a version from the terminal with the [GitHub CLI](https://cli.github.com):
 
 ```bash
 gh workflow run android.yml
 ```
 
-### Assinatura
+### Signing
 
-Para publicar, o workflow precisa de dois secrets no repositório:
+To publish, the workflow needs two repository secrets:
 
-| Secret              | Conteúdo                                     |
-| ------------------- | -------------------------------------------- |
-| `KEYSTORE_BASE64`   | Keystore em base64, com o alias `blocos`     |
-| `KEYSTORE_PASSWORD` | Password da keystore                         |
+| Secret              | Content                                       |
+| ------------------- | --------------------------------------------- |
+| `KEYSTORE_BASE64`   | Base64-encoded keystore, with alias `blocos`  |
+| `KEYSTORE_PASSWORD` | Keystore password                             |
 
-Usa sempre a mesma chave, senão o Android recusa a atualização. Nunca a guardes no repositório.
+Always use the same key, otherwise Android will reject the update. Never commit it to the repository.
 
-### Compilar localmente
+### Build locally
 
-Com o [Android Studio](https://developer.android.com/studio) instalado:
+With [Android Studio](https://developer.android.com/studio) installed:
 
 ```bash
-npm run android       # build + sync + abre o Android Studio
+npm run android       # build + sync + open Android Studio
 ```
 
-> Se fizeres um fork, muda o `appId` em `capacitor.config.ts` e em `android/`, e usa a tua própria chave.
+> If you fork this project, change the `appId` in `capacitor.config.ts` and in `android/`, and use your own key.
 
-## Estrutura do projeto
+## Project structure
 
 ```
 ├── index.html
-├── capacitor.config.ts     # configuração da app Android
+├── capacitor.config.ts     # Android app configuration
 ├── vite.config.ts
-├── android/                # projeto Android (Capacitor)
-├── .github/workflows/      # build do APK
+├── android/                # Android project (Capacitor)
+├── .github/workflows/      # APK build
 ├── public/
-│   └── favicon.svg         # ícone da app
+│   └── favicon.svg         # site icon
 └── src/
-    ├── pieces.ts           # formas das peças e geração aleatória
-    ├── game.ts             # lógica: colocar, limpar, pontuação, fim de jogo
-    ├── main.ts             # desenho em canvas e drag and drop
+    ├── pieces.ts           # piece shapes and random generation
+    ├── game.ts             # logic: placing, clearing, scoring, game over
+    ├── main.ts             # canvas rendering and drag and drop
     └── style.css
 ```
 
-## Licença
+## License
 
-MIT. Livre para usar, modificar e distribuir.
+MIT. Free to use, modify and distribute.
 
 ---
 
 <div align="center">
-  <sub>Feito com ☕ e TypeScript · Inspirado no género de puzzles block + sudoku</sub>
+  <sub>Made with ☕ and TypeScript · Inspired by the block + sudoku puzzle genre</sub>
 </div>
