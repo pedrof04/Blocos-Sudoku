@@ -1,9 +1,13 @@
 import "./style.css";
+import { Capacitor } from "@capacitor/core";
 import { Game, N } from "./game";
 import { lang, text } from "./i18n";
 import { Piece } from "./pieces";
 
 document.documentElement.lang = lang;
+
+// O crédito é só para o site, não para a app Android.
+if (Capacitor.isNativePlatform()) document.getElementById("credit")?.remove();
 
 const canvas = document.getElementById("game") as HTMLCanvasElement;
 const ctx = canvas.getContext("2d", { alpha: false })!;
