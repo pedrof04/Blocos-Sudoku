@@ -150,4 +150,6 @@ MIT. Free to use, modify and distribute.
 
 <div align="center">
   <sub>Made with ☕ and TypeScript · Inspired by the block + sudoku puzzle genre</sub>
+  <br />
+  <sub>Made by <a href="https://pedroferreira.fun">Pedro Ferreira</a></sub>
 </div>
